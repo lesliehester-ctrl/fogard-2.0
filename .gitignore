@@ -1,0 +1,14 @@
+# SQLite local database & logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Node.js
+node_modules/
+.env
+
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+DerivedData/

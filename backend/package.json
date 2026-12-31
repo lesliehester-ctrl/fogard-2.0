@@ -1,0 +1,15 @@
+{
+  "name": "foalguard-ai-backend",
+  "version": "1.0.0",
+  "description": "FoalGuard AI MVP Backend API, Alert Escalation Engine, and Command Center Server",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --no-warnings --watch src/server.js",
+    "test": "node --no-warnings --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

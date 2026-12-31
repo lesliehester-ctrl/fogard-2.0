@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoalGuard AI — Equine Foaling &amp; Mare Health Command Center</title>
+  <meta name="description" content="Unified equine foaling watch, multi-camera video wall, tiered alert escalation, and mare health trends." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">FG</div>
+        <div>
+          <div class="brand-name">FoalGuard AI</div>
+          <div class="brand-sub" id="farm-name-label">Oakridge Thoroughbreds</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <span class="nav-icon">◫</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="foalguard" id="nav-foalguard">
+          <span class="nav-icon">◉</span>
+          <span>FoalGuard Mode</span>
+          <span class="nav-badge" id="foalguard-count-badge">2</span>
+        </button>
+        <button class="nav-item" data-view="mares" id="nav-mares">
+          <span class="nav-icon">♞</span>
+          <span>Mare Profiles</span>
+        </button>
+        <button class="nav-item" data-view="videowall" id="nav-videowall">
+          <span class="nav-icon">▤</span>
+          <span>Video Wall</span>
+        </button>
+        <button class="nav-item" data-view="alerts" id="nav-alerts">
+          <span class="nav-icon">△</span>
+          <span>Alerts &amp; Timeline</span>
+          <span class="nav-badge urgent" id="alerts-count-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="health" id="nav-health">
+          <span class="nav-icon">∿</span>
+          <span>Health Trends</span>
+        </button>
+        <button class="nav-item" data-view="settings" id="nav-settings">
+          <span class="nav-icon">⚙</span>
+          <span>Settings &amp; Roles</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-card">
+          <div class="role-card-label">Signed in as</div>
+          <div class="role-card-name" id="current-user-name">Elena Vance</div>
+          <div class="role-card-badge" id="current-user-role">Owner</div>
+        </div>
+        <div class="disclaimer-mini">
+          Monitoring companion only. Not a veterinary diagnostic device.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+          <div>
+            <h1 id="page-title" class="page-title">Mare Command Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Due dates, foaling windows, and active stall monitoring</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbar-actions">
+          <div class="role-quick-switch">
+            <label for="quick-role-select">Role:</label>
+            <select id="quick-role-select" aria-label="Switch active user role">
+              <option value="user-owner">Elena Vance (Owner)</option>
+              <option value="user-manager">Marcus Cole (Barn Manager)</option>
+              <option value="user-staff">Hannah Brooks (Staff)</option>
+              <option value="user-vet">Dr. Julian Reyes (Vet)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btn-primary-action">+ Add Mare</button>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

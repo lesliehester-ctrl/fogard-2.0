@@ -1,0 +1,22 @@
+services:
+  foalguard-api:
+    image: node:22-alpine
+    working_dir: /app/backend
+    command: node --no-warnings src/server.js
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    environment:
+      - PORT=3000
+      - FOALGUARD_SECRET=${FOALGUARD_SECRET:-change-me-in-production}
+
+  rtsp-gateway:
+    image: bluenviron/mediamtx:latest
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    restart: unless-stopped

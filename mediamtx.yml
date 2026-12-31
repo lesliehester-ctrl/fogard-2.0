@@ -1,0 +1,21 @@
+# MediaMTX RTSP/ONVIF -> HLS/WebRTC Gateway Configuration for FoalGuard AI
+# Repackages barn RTSP/ONVIF camera streams into iOS-compatible HLS & WebRTC.
+
+logLevel: info
+rtspAddress: :8554
+hlsAddress: :8888
+webrtcAddress: :8889
+
+hlsVariant: lowLatency
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+
+paths:
+  stall-a1:
+    source: rtsp://barn-cam-a1.local:554/stream1
+    sourceOnDemand: yes
+  stall-a2:
+    source: rtsp://barn-cam-a2.local:554/stream1
+    sourceOnDemand: yes
+  all_others:
+    source: publisher
